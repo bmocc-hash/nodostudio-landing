@@ -1,5 +1,4 @@
 import { useRef, useEffect, useState } from 'react'
-import Hls from 'hls.js'
 import { ArrowRight, Menu, X, Database, BarChart2, Brain, Zap, ChevronDown, ChevronUp, Mail, Globe, CheckCircle } from 'lucide-react'
 import './index.css'
 import power_bi_logo from './assets/logos/power-bi.svg'
@@ -21,7 +20,6 @@ import google_ads_logo from './assets/logos/google-ads.svg'
 
 const LOGOS: Record<string, string> = { 'Power BI': power_bi_logo, 'Tableau': tableau_logo, 'BigQuery': bigquery_logo, 'Python': python_logo, 'SQL': sql_logo, 'Google Sheets': google_sheets_logo, 'Supermetrics': supermetrics_logo, 'Google Analytics': google_analytics_logo, 'Looker Studio': looker_studio_logo, 'Zoho': zoho_logo, 'HubSpot': hubspot_logo, 'Slack': slack_logo, 'n8n': n8n_logo, 'Mailchimp': mailchimp_logo, 'Meta Ads': meta_ads_logo, 'Google Ads': google_ads_logo }
 
-const HLS_URL = 'https://stream.mux.com/tLkHO1qZoaaQOUeVWo8hEBeGQfySP02EPS02BmnNFyXys.m3u8'
 
 const FORM_URL = 'https://formspree.io/f/xgayqrdl'
 
@@ -89,23 +87,98 @@ const STEPS = [
   { n: '04', title: 'Análisis y optimización',  desc: 'Generamos insights accionables para tomar mejores decisiones cada día.' },
 ]
 
-function VideoBackground() {
-  const videoRef = useRef<HTMLVideoElement>(null)
+function Timeline() {
+  const ref = useRef<HTMLOListElement>(null)
+  const [tick, setTick] = useState(0)
+
   useEffect(() => {
-    const video = videoRef.current
-    if (!video) return
-    if (Hls.isSupported()) {
-      const hls = new Hls({ enableWorker: false })
-      hls.loadSource(HLS_URL)
-      hls.attachMedia(video)
-      hls.on(Hls.Events.MANIFEST_PARSED, () => { video.play().catch(() => {}) })
-      return () => hls.destroy()
-    } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
-      video.src = HLS_URL
-      video.play().catch(() => {})
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setTick(STEPS.length - 1)
+      return
     }
+    let timer: number | undefined
+    const observer = new IntersectionObserver(([entry]) => {
+      window.clearInterval(timer)
+      if (!entry.isIntersecting) return
+      setTick(0)
+      // dos tiempos extra al final para que se vea el recorrido completo antes de reiniciar
+      timer = window.setInterval(() => setTick(t => (t + 1) % (STEPS.length + 2)), 1400)
+    }, { threshold: 0.2 })
+    if (ref.current) observer.observe(ref.current)
+    return () => { observer.disconnect(); window.clearInterval(timer) }
   }, [])
-  return <video ref={videoRef} autoPlay muted loop playsInline style={{ opacity: 0.55 }} />
+
+  return (
+    <ol ref={ref} className="timeline">
+      {STEPS.map((step, i) => (
+        <li key={step.n} className={i <= tick ? 'on' : ''}>
+          <span className="node">{step.n}</span>
+          {i < STEPS.length - 1 && <span className="link"><span className={i < tick ? 'fill full' : 'fill'} /></span>}
+          <div>
+            <h3>{step.title}</h3>
+            <p>{step.desc}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+function NetworkBackground() {
+  const ref = useRef<HTMLCanvasElement>(null)
+  useEffect(() => {
+    const canvas = ref.current
+    const ctx = canvas?.getContext('2d')
+    if (!canvas || !ctx) return
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    let w = 0, h = 0, frame = 0, last = 0
+    let nodes: { x: number; y: number; vx: number; vy: number; r: number }[] = []
+
+    const draw = (time: number) => {
+      const dt = last ? Math.min((time - last) / 1000, 0.05) : 0
+      last = time
+      ctx.clearRect(0, 0, w, h)
+      for (const n of nodes) {
+        n.x += n.vx * dt; n.y += n.vy * dt
+        if (n.x < 0 || n.x > w) { n.vx *= -1; n.x = Math.max(0, Math.min(w, n.x)) }
+        if (n.y < 0 || n.y > h) { n.vy *= -1; n.y = Math.max(0, Math.min(h, n.y)) }
+      }
+      for (let i = 0; i < nodes.length; i++) {
+        for (let j = i + 1; j < nodes.length; j++) {
+          const a = nodes[i], b = nodes[j]
+          const d = Math.hypot(a.x - b.x, a.y - b.y)
+          if (d > 150) continue
+          ctx.strokeStyle = `rgba(0,160,160,${0.45 * (1 - d / 150)})`
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke()
+        }
+      }
+      ctx.fillStyle = 'rgba(0,200,200,0.75)'
+      for (const n of nodes) { ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2); ctx.fill() }
+      if (!still) frame = requestAnimationFrame(draw)
+    }
+
+    const resize = () => {
+      const ratio = window.devicePixelRatio || 1
+      w = canvas.clientWidth; h = canvas.clientHeight
+      canvas.width = w * ratio; canvas.height = h * ratio
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0)
+      const count = Math.min(90, Math.round((w * h) / 12000))
+      nodes = Array.from({ length: count }, () => ({
+        x: Math.random() * w, y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 28, vy: (Math.random() - 0.5) * 28,
+        r: 1 + Math.random() * 2,
+      }))
+      cancelAnimationFrame(frame); last = 0
+      frame = requestAnimationFrame(draw)
+    }
+
+    // en celular el alto cambia al deslizar: solo se rearma si cambia el ancho
+    const onResize = () => { if (canvas.clientWidth !== w) resize() }
+    resize()
+    window.addEventListener('resize', onResize)
+    return () => { cancelAnimationFrame(frame); window.removeEventListener('resize', onResize) }
+  }, [])
+  return <canvas ref={ref} aria-hidden="true" style={{ position: 'absolute', inset: 0, zIndex: 3, width: '100%', height: '100%', pointerEvents: 'none' }} />
 }
 
 function Example() {
@@ -314,7 +387,7 @@ export default function App() {
           HERO
       ════════════════════════════════════════════ */}
       <section style={{ position: 'relative', height: '100vh', minHeight: 640, overflow: 'hidden' }}>
-        <VideoBackground />
+        <NetworkBackground />
         {/* NODO color overlay — azul marino + teal blend */}
         <div style={{
           position: 'absolute', inset: 0, zIndex: 1,
@@ -447,7 +520,7 @@ export default function App() {
           CÓMO LO HACEMOS
       ════════════════════════════════════════════ */}
       <section id="como-lo-hacemos" className="full-section" style={{ background: '#021628', padding: '0 clamp(24px,6vw,96px)' }}>
-        <div style={{ maxWidth: 1100, margin: '0 auto', width: '100%' }}>
+        <div style={{ maxWidth: 720, margin: '0 auto', width: '100%' }}>
           <div style={{ marginBottom: 48 }}>
             <div style={{ fontFamily: 'Plus Jakarta Sans,sans-serif', fontSize: 11, fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#00a0a0', marginBottom: 10 }}>Metodología</div>
             <h2 style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 800, fontSize: 'clamp(1.6rem,3vw,2.4rem)', color: 'white', lineHeight: 1.1, letterSpacing: '-0.02em' }}>
@@ -455,28 +528,7 @@ export default function App() {
             </h2>
           </div>
 
-          {/* Steps: círculos con línea + textos alineados debajo */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 0 }} className="steps-grid">
-            {STEPS.map((step, i) => (
-              <div key={step.n} style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', paddingRight: 24 }}>
-                <div style={{ display: 'flex', alignItems: 'center', width: '100%', marginBottom: 20 }}>
-                  <div style={{
-                    width: 48, height: 48, borderRadius: '50%', flexShrink: 0,
-                    background: i === 0 ? '#00a0a0' : 'rgba(0,160,160,0.08)',
-                    border: `2px solid ${i === 0 ? '#00a0a0' : 'rgba(0,160,160,0.3)'}`,
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  }}>
-                    <span style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 800, fontSize: 13, color: i === 0 ? '#021628' : '#00a0a0' }}>{step.n}</span>
-                  </div>
-                  {i < STEPS.length - 1 && (
-                    <div style={{ flex: 1, height: 1, background: 'rgba(0,160,160,0.25)', marginLeft: 0 }} />
-                  )}
-                </div>
-                <h3 style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 700, fontSize: 15, color: 'white', marginBottom: 10 }}>{step.title}</h3>
-                <p style={{ fontFamily: 'Lato,sans-serif', fontSize: 13, color: 'rgba(255,255,255,0.5)', lineHeight: 1.7 }}>{step.desc}</p>
-              </div>
-            ))}
-          </div>
+          <Timeline />
         </div>
       </section>
 
