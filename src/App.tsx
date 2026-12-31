@@ -2,6 +2,18 @@ import { useRef, useEffect, useState } from 'react'
 import Hls from 'hls.js'
 import { ArrowRight, Menu, X, Database, BarChart2, Brain, Zap, ChevronDown, ChevronUp, Mail, Globe, CheckCircle } from 'lucide-react'
 import './index.css'
+import supermetrics_logo from './assets/logos/supermetrics.png'
+import google_analytics_logo from './assets/logos/google-analytics.svg'
+import looker_studio_logo from './assets/logos/looker-studio.svg'
+import zoho_logo from './assets/logos/zoho.svg'
+import hubspot_logo from './assets/logos/hubspot.svg'
+import slack_logo from './assets/logos/slack.svg'
+import n8n_logo from './assets/logos/n8n.svg'
+import mailchimp_logo from './assets/logos/mailchimp.svg'
+import meta_ads_logo from './assets/logos/meta-ads.svg'
+import google_ads_logo from './assets/logos/google-ads.svg'
+
+const LOGOS: Record<string, string> = { 'Supermetrics': supermetrics_logo, 'Google Analytics': google_analytics_logo, 'Looker Studio': looker_studio_logo, 'Zoho': zoho_logo, 'HubSpot': hubspot_logo, 'Slack': slack_logo, 'n8n': n8n_logo, 'Mailchimp': mailchimp_logo, 'Meta Ads': meta_ads_logo, 'Google Ads': google_ads_logo }
 
 const HLS_URL = 'https://stream.mux.com/tLkHO1qZoaaQOUeVWo8hEBeGQfySP02EPS02BmnNFyXys.m3u8'
 
@@ -471,7 +483,10 @@ export default function App() {
 
           <ul style={{ display: 'flex', flexWrap: 'wrap', gap: 10, listStyle: 'none', padding: 0 }}>
             {TOOLS.map(t => (
-              <li key={t.name} style={{ border: '1px solid rgba(0,160,160,0.35)', borderRadius: 8, padding: '12px 18px', fontFamily: 'Montserrat,sans-serif', fontWeight: 700, fontSize: 14 }}>{t.name}</li>
+              <li key={t.name} style={{ border: '1px solid rgba(0,160,160,0.35)', borderRadius: 8, padding: '12px 18px', fontFamily: 'Montserrat,sans-serif', fontWeight: 700, fontSize: 14, display: 'flex', alignItems: 'center', gap: 10 }}>
+                {LOGOS[t.name] && <span style={{ width: 28, height: 28, borderRadius: 6, background: '#fff', display: 'grid', placeItems: 'center', flexShrink: 0 }}><img src={LOGOS[t.name]} alt="" style={{ width: 20, height: 20, objectFit: 'contain' }} /></span>}
+                {t.name}
+              </li>
             ))}
           </ul>
         </div>
