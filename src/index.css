@@ -382,3 +382,6 @@ input::placeholder, textarea::placeholder { color: rgba(255,255,255,0.2); }
   0%,100% { transform: translateY(0); }
   50%      { transform: translateY(-5px); }
 }
+
+.mobile-menu:not(.open) { visibility: hidden; }
+@media (min-width: 700px) { .hero-kpis { grid-template-columns: repeat(4, 1fr) !important; } }
