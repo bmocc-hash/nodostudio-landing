@@ -5,6 +5,8 @@ import './index.css'
 
 const HLS_URL = 'https://stream.mux.com/tLkHO1qZoaaQOUeVWo8hEBeGQfySP02EPS02BmnNFyXys.m3u8'
 
+const FORM_URL = 'https://formspree.io/f/xgayqrdl'
+
 const NAV_LINKS = [
   { label: 'QUÉ HACEMOS',      id: 'que-hacemos'    },
   { label: 'CÓMO LO HACEMOS',  id: 'como-lo-hacemos'},
@@ -113,6 +115,27 @@ export default function App() {
     }
   }
   const [sent, setSent] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [error, setError] = useState('')
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setSending(true)
+    setError('')
+    try {
+      const res = await fetch(FORM_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(contactForm),
+      })
+      if (!res.ok) throw new Error(String(res.status))
+      setSent(true)
+    } catch {
+      setError('No pudimos enviar el mensaje. Probá de nuevo o escribinos a hola@nodostudio.uy.')
+    } finally {
+      setSending(false)
+    }
+  }
 
   // Detectar si llegamos al fondo
   useEffect(() => {
@@ -421,7 +444,7 @@ export default function App() {
               <p style={{ fontFamily: 'Lato,sans-serif', fontSize: 15, color: 'rgba(255,255,255,0.5)' }}>Te contactamos en menos de 24 horas.</p>
             </div>
           ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+            <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
               {[
                 { key: 'nombre', label: 'Nombre', type: 'text', placeholder: 'Tu nombre' },
                 { key: 'email',  label: 'Email',  type: 'email', placeholder: 'tu@empresa.com' },
@@ -429,6 +452,8 @@ export default function App() {
                 <div key={f.key}>
                   <label style={{ fontFamily: 'Montserrat,sans-serif', fontSize: 11, fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.4)', display: 'block', marginBottom: 8 }}>{f.label}</label>
                   <input
+                    name={f.key}
+                    required
                     type={f.type}
                     placeholder={f.placeholder}
                     value={contactForm[f.key as keyof typeof contactForm]}
@@ -447,6 +472,8 @@ export default function App() {
               <div>
                 <label style={{ fontFamily: 'Montserrat,sans-serif', fontSize: 11, fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.4)', display: 'block', marginBottom: 8 }}>Mensaje</label>
                 <textarea
+                  name="mensaje"
+                  required
                   rows={4}
                   placeholder="Contanos brevemente qué necesitás..."
                   value={contactForm.mensaje}
@@ -461,11 +488,11 @@ export default function App() {
                   onBlur={e => (e.target.style.borderColor = 'rgba(255,255,255,0.1)')}
                 />
               </div>
-              <button className="btn-cta" style={{ alignSelf: 'flex-start', marginTop: 8 }}
-                onClick={() => { if (contactForm.nombre && contactForm.email) setSent(true) }}>
-                Enviar mensaje <ArrowRight size={15} />
+              {error && <p role="alert" style={{ color: '#ffb4a8', fontSize: 14 }}>{error}</p>}
+              <button type="submit" disabled={sending} className="btn-cta" style={{ alignSelf: 'flex-start', marginTop: 8 }}>
+                {sending ? 'Enviando…' : 'Enviar mensaje'} <ArrowRight size={15} />
               </button>
-            </div>
+            </form>
           )}
 
           {/* Contact links */}
