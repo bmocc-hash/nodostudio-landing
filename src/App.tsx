@@ -339,7 +339,7 @@ export default function App() {
 
       {/* ── MOBILE MENU ─── */}
       <div className={`mobile-menu${menuOpen ? ' open' : ''}`} style={{ zIndex: 300 }}>
-        <button onClick={() => { setMenuOpen(false); document.body.style.overflow = '' }}
+        <button aria-label="Cerrar menú" onClick={() => { setMenuOpen(false); document.body.style.overflow = '' }}
           style={{ position: 'absolute', top: 24, right: 24, background: 'none', border: 'none', color: 'white', cursor: 'pointer' }}>
           <X size={28} />
         </button>
@@ -375,9 +375,9 @@ export default function App() {
           <button className="btn-cta" style={{ padding: '10px 22px', fontSize: 12 }} onClick={() => handleNav('contacto')}>
             Contacto <ArrowRight size={13} />
           </button>
-          <button onClick={() => { setMenuOpen(true); document.body.style.overflow = 'hidden' }}
+          <button aria-label="Abrir menú" aria-expanded={menuOpen} onClick={() => { setMenuOpen(true); document.body.style.overflow = 'hidden' }}
             className="hamburger-btn"
-            style={{ display: 'none', background: 'none', border: 'none', color: 'white', cursor: 'pointer', padding: 4 }}>
+            style={{ display: 'none', background: 'none', border: 'none', color: 'white', cursor: 'pointer', padding: 10 }}>
             <Menu size={24} />
           </button>
         </div>
@@ -432,7 +432,7 @@ export default function App() {
               Tus datos ya existen<span style={{ color: '#00a0a0' }}>.</span><br />
               Nosotros los hacemos trabajar<span style={{ color: '#00a0a0' }}>.</span>
             </h1>
-            <p style={{ fontFamily: 'Montserrat,sans-serif', fontSize: 21, fontWeight: 400, lineHeight: 1.7, color: 'rgba(255,255,255,0.55)', maxWidth: 900, marginBottom: 36 }}>
+            <p style={{ fontFamily: 'Montserrat,sans-serif', fontSize: 21, fontWeight: 400, lineHeight: 1.7, color: 'rgba(255,255,255,0.78)', maxWidth: 900, marginBottom: 36 }}>
               Nuestra <strong style={{ color:'#ffffff',fontWeight:700 }}>filosofía</strong> se centra en <strong style={{ color:'#ffffff',fontWeight:700 }}>conectar datos, personas y decisiones</strong><br />
               mediante soluciones digitales inteligentes<br />
               que <strong style={{ color:'#ffffff',fontWeight:700 }}>impulsen el crecimiento de nuestros clientes.</strong>
@@ -483,7 +483,7 @@ export default function App() {
             <h2 style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 800, fontSize: 'clamp(1.6rem,3vw,2.4rem)', color: 'white', lineHeight: 1.1, letterSpacing: '-0.02em', marginBottom: 8 }}>
               No somos una consultora genérica.
             </h2>
-            <p style={{ fontFamily: 'Lato,sans-serif', fontSize: 15, color: 'rgba(255,255,255,0.5)', maxWidth: 560, lineHeight: 1.5 }}>
+            <p style={{ fontFamily: 'Lato,sans-serif', fontSize: 15, color: 'rgba(255,255,255,0.75)', maxWidth: 560, lineHeight: 1.5 }}>
               Somos especialistas en convertir datos dispersos en decisiones concretas.
             </p>
           </div>
@@ -645,9 +645,9 @@ export default function App() {
               { icon: <Mail size={16} />, label: 'hola@nodostudio.uy', href: 'mailto:hola@nodostudio.uy' },
               { icon: <Globe size={16} />, label: 'LinkedIn', href: 'https://www.linkedin.com/company/nodo-studio-uy/', target: '_blank', rel: 'noopener noreferrer' },
             ].map(l => (
-              <a key={l.label} href={l.href} target={(l as any).target} rel={(l as any).rel} style={{ display: 'flex', alignItems: 'center', gap: 8, fontFamily: 'Lato,sans-serif', fontSize: 14, color: 'rgba(255,255,255,0.4)', textDecoration: 'none', transition: 'color 0.2s' }}
+              <a key={l.label} className="tap" href={l.href} target={(l as any).target} rel={(l as any).rel} style={{ display: 'flex', alignItems: 'center', gap: 8, fontFamily: 'Lato,sans-serif', fontSize: 14, color: 'rgba(255,255,255,0.7)', textDecoration: 'none', transition: 'color 0.2s' }}
                 onMouseEnter={e => (e.currentTarget.style.color = '#00a0a0')}
-                onMouseLeave={e => (e.currentTarget.style.color = 'rgba(255,255,255,0.4)')}>
+                onMouseLeave={e => (e.currentTarget.style.color = 'rgba(255,255,255,0.7)')}>
                 {l.icon}{l.label}
               </a>
             ))}
@@ -660,7 +660,7 @@ export default function App() {
         <span style={{ fontFamily: 'Lato,sans-serif', fontSize: 12, color: 'rgba(255,255,255,0.6)' }}>
             © {new Date().getFullYear()} NodoStudio · Uruguay · Información y Gestión de Datos
           </span>
-        <a href="https://nodostudio.uy" style={{ fontFamily: 'Lato,sans-serif', fontSize: 13, color: 'rgba(0,160,160,0.6)', textDecoration: 'none' }}>nodostudio.uy</a>
+        <a className="tap" href="https://nodostudio.uy" style={{ fontFamily: 'Lato,sans-serif', fontSize: 13, color: 'rgba(0,160,160,0.6)', textDecoration: 'none' }}>nodostudio.uy</a>
       </footer>
 
       <style>{`
@@ -679,11 +679,12 @@ export default function App() {
         @media (min-width: 769px) {
           .hamburger-btn { display: none !important; }
         }
-        input::placeholder, textarea::placeholder { color: rgba(255,255,255,0.2); }
+        input::placeholder, textarea::placeholder { color: rgba(255,255,255,0.55); }
       `}</style>
 
       {/* BOTÓN SCROLL FLOTANTE */}
       <button
+        aria-label={atBottom ? 'Volver arriba' : 'Ir a la sección siguiente'}
         onClick={handleScrollBtn}
         style={{
           position: "fixed", bottom: 32, left: "50%",
