@@ -260,7 +260,7 @@ video {
   h1 { font-size: clamp(24px, 8vw, 40px) !important; }
 }
 
-input::placeholder, textarea::placeholder { color: rgba(255,255,255,0.2); }
+input::placeholder, textarea::placeholder { color: rgba(255,255,255,0.55); }
 
 /* ── SUBTLE BAR TEXTURE (todas las secciones) ───────────────────────── */
 
@@ -404,3 +404,7 @@ input::placeholder, textarea::placeholder { color: rgba(255,255,255,0.2); }
 .timeline .fill.full { transform: scaleY(1); transition: transform 0.9s cubic-bezier(0.22,1,0.36,1); }
 .timeline h3 { font: 700 18px Montserrat, sans-serif; color: #fff; margin: 4px 0 8px; }
 .timeline p { font: 15px/1.6 Lato, sans-serif; color: rgba(255,255,255,0.65); margin: 0; }
+/* las secciones crecen con su contenido: en pantallas bajas no se corta nada */
+.full-section { height: auto !important; min-height: 100vh; }
+#ejemplo, #herramientas, #contacto { padding-top: 96px !important; padding-bottom: 72px !important; }
+.tap { min-height: 44px; display: inline-flex !important; align-items: center; }
