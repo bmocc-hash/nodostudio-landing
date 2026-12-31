@@ -2,6 +2,12 @@ import { useRef, useEffect, useState } from 'react'
 import Hls from 'hls.js'
 import { ArrowRight, Menu, X, Database, BarChart2, Brain, Zap, ChevronDown, ChevronUp, Mail, Globe, CheckCircle } from 'lucide-react'
 import './index.css'
+import power_bi_logo from './assets/logos/power-bi.svg'
+import tableau_logo from './assets/logos/tableau.svg'
+import bigquery_logo from './assets/logos/bigquery.svg'
+import python_logo from './assets/logos/python.svg'
+import sql_logo from './assets/logos/sql.svg'
+import google_sheets_logo from './assets/logos/google-sheets.svg'
 import supermetrics_logo from './assets/logos/supermetrics.png'
 import google_analytics_logo from './assets/logos/google-analytics.svg'
 import looker_studio_logo from './assets/logos/looker-studio.svg'
@@ -13,7 +19,7 @@ import mailchimp_logo from './assets/logos/mailchimp.svg'
 import meta_ads_logo from './assets/logos/meta-ads.svg'
 import google_ads_logo from './assets/logos/google-ads.svg'
 
-const LOGOS: Record<string, string> = { 'Supermetrics': supermetrics_logo, 'Google Analytics': google_analytics_logo, 'Looker Studio': looker_studio_logo, 'Zoho': zoho_logo, 'HubSpot': hubspot_logo, 'Slack': slack_logo, 'n8n': n8n_logo, 'Mailchimp': mailchimp_logo, 'Meta Ads': meta_ads_logo, 'Google Ads': google_ads_logo }
+const LOGOS: Record<string, string> = { 'Power BI': power_bi_logo, 'Tableau': tableau_logo, 'BigQuery': bigquery_logo, 'Python': python_logo, 'SQL': sql_logo, 'Google Sheets': google_sheets_logo, 'Supermetrics': supermetrics_logo, 'Google Analytics': google_analytics_logo, 'Looker Studio': looker_studio_logo, 'Zoho': zoho_logo, 'HubSpot': hubspot_logo, 'Slack': slack_logo, 'n8n': n8n_logo, 'Mailchimp': mailchimp_logo, 'Meta Ads': meta_ads_logo, 'Google Ads': google_ads_logo }
 
 const HLS_URL = 'https://stream.mux.com/tLkHO1qZoaaQOUeVWo8hEBeGQfySP02EPS02BmnNFyXys.m3u8'
 
@@ -45,6 +51,12 @@ const TOOLS = [
   { name: 'Mailchimp',          desc: 'Plataforma de email marketing y automatización de campañas.' },
   { name: 'Meta Ads',           desc: 'Anuncios pagados en Facebook, Instagram, Messenger y WhatsApp.' },
   { name: 'Google Ads',         desc: 'Publicidad online para mostrar productos y servicios en Google.' },
+  { name: 'Power BI' },
+  { name: 'Tableau' },
+  { name: 'BigQuery' },
+  { name: 'Python' },
+  { name: 'SQL' },
+  { name: 'Google Sheets' },
 ]
 
 const SERVICES = [
@@ -383,7 +395,7 @@ export default function App() {
       {/* EJEMPLO DE TABLERO */}
       <section id="ejemplo" className="full-section" style={{ background: '#021628', padding: '80px clamp(16px,6vw,80px)' }}>
         <div style={{ maxWidth: 760, margin: '0 auto', width: '100%' }}>
-          <h2 style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 800, fontSize: 'clamp(1.6rem,3vw,2.4rem)', color: 'white', lineHeight: 1.1, letterSpacing: '-0.02em', marginBottom: 24 }}>Así se ven tus datos<span style={{ color: '#00a0a0' }}>.</span></h2>
+          <h2 style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 800, fontSize: 'clamp(1.6rem,3vw,2.4rem)', color: 'white', lineHeight: 1.1, letterSpacing: '-0.02em', marginBottom: 24 }}>Así se podrían ver tus datos<span style={{ color: '#00a0a0' }}>.</span></h2>
           <Example />
         </div>
       </section>
