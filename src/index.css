@@ -385,3 +385,5 @@ input::placeholder, textarea::placeholder { color: rgba(255,255,255,0.2); }
 
 .mobile-menu:not(.open) { visibility: hidden; }
 @media (min-width: 700px) { .hero-kpis { grid-template-columns: repeat(4, 1fr) !important; } }
+.stack-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 10px; list-style: none; padding: 0; }
+@media (min-width: 900px) { .stack-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

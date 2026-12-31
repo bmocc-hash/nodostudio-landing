@@ -493,9 +493,9 @@ export default function App() {
             </h2>
           </div>
 
-          <ul style={{ display: 'flex', flexWrap: 'wrap', gap: 10, listStyle: 'none', padding: 0 }}>
+          <ul className="stack-grid">
             {TOOLS.map(t => (
-              <li key={t.name} style={{ border: '1px solid rgba(0,160,160,0.35)', borderRadius: 8, padding: '12px 18px', fontFamily: 'Montserrat,sans-serif', fontWeight: 700, fontSize: 14, display: 'flex', alignItems: 'center', gap: 10 }}>
+              <li key={t.name} style={{ border: '1px solid rgba(0,160,160,0.35)', borderRadius: 8, padding: '12px', fontFamily: 'Montserrat,sans-serif', fontWeight: 700, fontSize: 13, lineHeight: 1.3, display: 'flex', alignItems: 'center', gap: 10 }}>
                 {LOGOS[t.name] && <span style={{ width: 28, height: 28, borderRadius: 6, background: '#fff', display: 'grid', placeItems: 'center', flexShrink: 0 }}><img src={LOGOS[t.name]} alt="" style={{ width: 20, height: 20, objectFit: 'contain' }} /></span>}
                 {t.name}
               </li>
