@@ -216,7 +216,7 @@ video {
 
 /* ── SERVICES GRID: 4 cols desktop, 2 tablet, 1 mobile ──────────────── */
 .services-grid {
-  grid-template-columns: repeat(4, 1fr) !important;
+  grid-template-columns: repeat(2, 1fr) !important;
 }
 
 /* ── STEPS GRID ──────────────────────────────────────────────────────── */
@@ -387,3 +387,20 @@ input::placeholder, textarea::placeholder { color: rgba(255,255,255,0.2); }
 @media (min-width: 700px) { .hero-kpis { grid-template-columns: repeat(4, 1fr) !important; } }
 .stack-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 10px; list-style: none; padding: 0; }
 @media (min-width: 900px) { .stack-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+#que-hacemos { height: auto !important; min-height: 100vh; padding-top: 96px !important; padding-bottom: 72px !important; }
+@media (min-width: 769px) {
+  #que-hacemos .services-grid > div { padding: 30px 32px !important; }
+  #que-hacemos .services-grid h3 { font-size: 19px !important; }
+  #que-hacemos .services-grid li { font-size: 16px !important; }
+}
+#como-lo-hacemos { height: auto !important; min-height: 100vh; padding-top: 96px !important; padding-bottom: 72px !important; }
+.timeline { list-style: none; padding: 0; margin: 0; }
+.timeline li { position: relative; display: flex; gap: 24px; align-items: flex-start; padding-bottom: 40px; }
+.timeline li:last-child { padding-bottom: 0; }
+.timeline .node { position: relative; z-index: 1; flex-shrink: 0; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; font: 800 14px Montserrat, sans-serif; color: #00a0a0; background: #021628; border: 2px solid rgba(0,160,160,0.3); transition: background 0.4s, color 0.4s, border-color 0.4s, box-shadow 0.4s; }
+.timeline li.on .node { background: #00a0a0; border-color: #00a0a0; color: #021628; box-shadow: 0 0 0 6px rgba(0,160,160,0.15), 0 0 24px rgba(0,160,160,0.45); }
+.timeline .link { position: absolute; left: 27px; top: 56px; bottom: 0; width: 2px; background: rgba(0,160,160,0.2); }
+.timeline .fill { display: block; width: 100%; height: 100%; background: #00a0a0; transform: scaleY(0); transform-origin: top; }
+.timeline .fill.full { transform: scaleY(1); transition: transform 0.9s cubic-bezier(0.22,1,0.36,1); }
+.timeline h3 { font: 700 18px Montserrat, sans-serif; color: #fff; margin: 4px 0 8px; }
+.timeline p { font: 15px/1.6 Lato, sans-serif; color: rgba(255,255,255,0.65); margin: 0; }
