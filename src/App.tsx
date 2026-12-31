@@ -25,7 +25,7 @@ const TICKER_ITEMS = [
 const TOOLS = [
   { name: 'Google Analytics',   desc: 'Analítica web, tráfico y comportamiento de usuarios en tiempo real.' },
   { name: 'Supermetrics',       desc: 'Automatización y conectores de datos para profesionales de marketing.' },
-  { name: 'Google Data Studio', desc: 'Dashboards interactivos, visuales y fáciles de compartir.' },
+  { name: 'Looker Studio', desc: 'Dashboards interactivos, visuales y fáciles de compartir.' },
   { name: 'Zoho',               desc: 'Suite integral en la nube para gestionar todas las áreas de un negocio.' },
   { name: 'HubSpot',            desc: 'CRM integral basado en la nube para atraer, convertir y cerrar ventas.' },
   { name: 'Slack',              desc: 'Comunicación y colaboración en tiempo real para equipos.' },
@@ -84,6 +84,75 @@ function VideoBackground() {
   return <video ref={videoRef} autoPlay muted loop playsInline style={{ opacity: 0.55 }} />
 }
 
+function Example() {
+  const kpis = [['USD 120.000', 'Ventas'], ['8,5x', 'Retorno'], ['62 %', 'Clientes nuevos'], ['USD 950', 'Ticket prom.']]
+  const months = [['Ene', 34, 16], ['Feb', 42, 18], ['Mar', 50, 24], ['Abr', 58, 22], ['May', 70, 30]] as const
+  const products = [['Producto A', 100, 420], ['Producto B', 74, 310], ['Producto C', 55, 230], ['Producto D', 38, 160]] as const
+  const card = { background: '#fff', borderRadius: 8, padding: 12 }
+  const title = { fontSize: 9.5, fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase' as const, color: '#003366', marginBottom: 10 }
+  return (
+    <div className="hero-demo" style={{ background: '#f3f4f7', borderRadius: 12, padding: 12, color: '#003366', fontFamily: 'Inter,sans-serif' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,1fr)', gap: '10px 8px', background: '#003366', borderBottom: '2px solid #008080', borderRadius: 8, padding: 12, color: '#fff' }} className="hero-kpis">
+        {kpis.map(([v, l]) => (
+          <div key={l}>
+            <div style={{ fontSize: 17, fontWeight: 300, whiteSpace: 'nowrap' }}>{v}</div>
+            <div style={{ fontSize: 9, textTransform: 'uppercase', opacity: 0.75 }}>{l}</div>
+          </div>
+        ))}
+      </div>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginTop: 8 }}>
+        <div style={card}>
+          <div style={title}>Ventas por mes</div>
+          <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', height: 100 }}>
+            {months.map(([m, n, old]) => (
+              <div key={m} style={{ width: '14%', textAlign: 'center' }}>
+                <div style={{ height: old * 0.8, background: '#003366', borderRadius: '3px 3px 0 0' }} />
+                <div style={{ height: n * 0.8, background: '#008080' }} />
+                <div style={{ fontSize: 9, marginTop: 4 }}>{m}</div>
+              </div>
+            ))}
+          </div>
+          <div style={{ fontSize: 9, marginTop: 8 }}><span style={{ color: '#008080' }}>■</span> Nuevos <span style={{ marginLeft: 6 }}>■</span> Ya clientes</div>
+        </div>
+        <div style={card}>
+          <div style={title}>Productos más vendidos</div>
+          {products.map(([n, w, units], i) => (
+            <div key={n} style={{ marginBottom: 8, fontSize: 11 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', gap: 6, marginBottom: 3 }}><span><strong style={{ color: '#008080', marginRight: 5 }}>{i + 1}</strong>{n}</span><span>{units} u.</span></div>
+              <div style={{ height: 5, borderRadius: 3, background: '#eef0f3' }}><div style={{ width: `${w}%`, height: 5, borderRadius: 3, background: '#008080' }} /></div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginTop: 8 }}>
+        <div style={card}>
+          <div style={title}>Ventas por canal</div>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', gap: 10 }}>
+            <div role="img" aria-label="Local 48 %, Online 32 %, Redes 20 %" style={{ width: 68, height: 68, flexShrink: 0, borderRadius: '50%', background: 'conic-gradient(#003366 0 48%, #008080 48% 80%, #8fcaca 80% 100%)', display: 'grid', placeItems: 'center' }}>
+              <div style={{ width: 38, height: 38, borderRadius: '50%', background: '#fff' }} />
+            </div>
+            <div style={{ fontSize: 10, lineHeight: 1.8, whiteSpace: 'nowrap' }}>
+              <div><span style={{ color: '#003366' }}>■</span> Local 48 %</div>
+              <div><span style={{ color: '#008080' }}>■</span> Online 32 %</div>
+              <div><span style={{ color: '#8fcaca' }}>■</span> Redes 20 %</div>
+            </div>
+          </div>
+        </div>
+        <div style={card}>
+          <div style={title}>Consultas por mes</div>
+          <svg viewBox="0 0 200 70" width="100%" role="img" aria-label="Consultas de enero a mayo, en alza">
+            {[10, 35, 60].map(y => <line key={y} x1="0" x2="200" y1={y} y2={y} stroke="#eef0f3" />)}
+            <polyline points="6,56 53,44 100,48 147,28 194,12" fill="none" stroke="#008080" strokeWidth="2.5" strokeLinejoin="round" />
+            {[[6, 56], [53, 44], [100, 48], [147, 28], [194, 12]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="3" fill="#003366" />)}
+          </svg>
+          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 9 }}>{months.map(([m]) => <span key={m}>{m}</span>)}</div>
+        </div>
+      </div>
+      <div style={{ fontSize: 10, color: '#4b5563', marginTop: 8 }}>Ejemplo ilustrativo con datos inventados.</div>
+    </div>
+  )
+}
+
 function scrollTo(id: string) {
   const el = document.getElementById(id)
   if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -96,7 +165,7 @@ export default function App() {
   const [atBottom, setAtBottom] = useState(false)
 
   // Secciones en orden para scroll progresivo
-  const SECTION_ORDER = ['hero', 'que-hacemos', 'como-lo-hacemos', 'herramientas', 'contacto']
+  const SECTION_ORDER = ['hero', 'ejemplo', 'que-hacemos', 'como-lo-hacemos', 'herramientas', 'contacto']
 
   const handleScrollBtn = () => {
     if (atBottom) {
@@ -299,6 +368,14 @@ export default function App() {
         </div>
       </section>
 
+      {/* EJEMPLO DE TABLERO */}
+      <section id="ejemplo" className="full-section" style={{ background: '#021628', padding: '80px clamp(16px,6vw,80px)' }}>
+        <div style={{ maxWidth: 760, margin: '0 auto', width: '100%' }}>
+          <h2 style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 800, fontSize: 'clamp(1.6rem,3vw,2.4rem)', color: 'white', lineHeight: 1.1, letterSpacing: '-0.02em', marginBottom: 24 }}>Así se ven tus datos<span style={{ color: '#00a0a0' }}>.</span></h2>
+          <Example />
+        </div>
+      </section>
+
       {/* ════════════════════════════════════════════
           QUÉ HACEMOS
       ════════════════════════════════════════════ */}
@@ -392,26 +469,11 @@ export default function App() {
             </h2>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 10 }} className="tools-grid">
+          <ul style={{ display: 'flex', flexWrap: 'wrap', gap: 10, listStyle: 'none', padding: 0 }}>
             {TOOLS.map(t => (
-              <div key={t.name} style={{
-                background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.07)',
-                borderRadius: 8, padding: '13px 16px',
-                display: 'flex', alignItems: 'flex-start', gap: 12,
-                transition: 'border-color 0.2s, background 0.2s',
-                cursor: 'default',
-              }}
-                onMouseEnter={e => { const el = e.currentTarget as HTMLDivElement; el.style.borderColor = 'rgba(0,160,160,0.3)'; el.style.background = 'rgba(0,160,160,0.03)' }}
-                onMouseLeave={e => { const el = e.currentTarget as HTMLDivElement; el.style.borderColor = 'rgba(255,255,255,0.07)'; el.style.background = 'rgba(255,255,255,0.03)' }}
-              >
-                <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#00a0a0', flexShrink: 0, marginTop: 5 }} />
-                <div>
-                  <div style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 700, fontSize: 13, color: 'white', marginBottom: 3 }}>{t.name}</div>
-                  <p style={{ fontFamily: 'Lato,sans-serif', fontSize: 11, color: 'rgba(255,255,255,0.4)', lineHeight: 1.4 }}>{t.desc}</p>
-                </div>
-              </div>
+              <li key={t.name} style={{ border: '1px solid rgba(0,160,160,0.35)', borderRadius: 8, padding: '12px 18px', fontFamily: 'Montserrat,sans-serif', fontWeight: 700, fontSize: 14 }}>{t.name}</li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
@@ -432,7 +494,7 @@ export default function App() {
             <h2 style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 800, fontSize: 'clamp(1.8rem,4vw,2.8rem)', color: 'white', lineHeight: 1.15, letterSpacing: '-0.02em', marginBottom: 16 }}>
               La primera conversación<br />no te cuesta nada.
             </h2>
-            <p style={{ fontFamily: 'Lato,sans-serif', fontSize: 16, color: 'rgba(255,255,255,0.45)', lineHeight: 1.7 }}>
+            <p style={{ fontFamily: 'Lato,sans-serif', fontSize: 16, color: 'rgba(255,255,255,0.75)', lineHeight: 1.7 }}>
               Contanos qué pasa en tu negocio. En 30 minutos te decimos si podemos ayudarte y cuáles serían los próximos pasos.
             </p>
           </div>
@@ -450,8 +512,9 @@ export default function App() {
                 { key: 'email',  label: 'Email',  type: 'email', placeholder: 'tu@empresa.com' },
               ].map(f => (
                 <div key={f.key}>
-                  <label style={{ fontFamily: 'Montserrat,sans-serif', fontSize: 11, fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.4)', display: 'block', marginBottom: 8 }}>{f.label}</label>
+                  <label htmlFor={f.key} style={{ fontFamily: 'Montserrat,sans-serif', fontSize: 11, fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.75)', display: 'block', marginBottom: 8 }}>{f.label}</label>
                   <input
+                    id={f.key}
                     name={f.key}
                     required
                     type={f.type}
@@ -470,8 +533,9 @@ export default function App() {
                 </div>
               ))}
               <div>
-                <label style={{ fontFamily: 'Montserrat,sans-serif', fontSize: 11, fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.4)', display: 'block', marginBottom: 8 }}>Mensaje</label>
+                <label htmlFor='mensaje' style={{ fontFamily: 'Montserrat,sans-serif', fontSize: 11, fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.75)', display: 'block', marginBottom: 8 }}>Mensaje</label>
                 <textarea
+                  id="mensaje"
                   name="mensaje"
                   required
                   rows={4}
@@ -514,8 +578,8 @@ export default function App() {
 
       {/* ── FOOTER ─── */}
       <footer style={{ background: '#011020', borderTop: '1px solid rgba(255,255,255,0.04)', padding: '24px clamp(24px,6vw,96px)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
-        <span style={{ fontFamily: 'Lato,sans-serif', fontSize: 12, color: 'rgba(255,255,255,0.2)' }}>
-            © 2025 NodoStudio · Uruguay · Información y Gestión de Datos
+        <span style={{ fontFamily: 'Lato,sans-serif', fontSize: 12, color: 'rgba(255,255,255,0.6)' }}>
+            © {new Date().getFullYear()} NodoStudio · Uruguay · Información y Gestión de Datos
           </span>
         <a href="https://nodostudio.uy" style={{ fontFamily: 'Lato,sans-serif', fontSize: 13, color: 'rgba(0,160,160,0.6)', textDecoration: 'none' }}>nodostudio.uy</a>
       </footer>
@@ -556,8 +620,8 @@ export default function App() {
           {atBottom ? "INICIO" : "SCROLL"}
         </span>
         {atBottom
-          ? <ChevronUp size={15} color="white" style={{ animation: "bounce-up 1.8s ease-in-out infinite" }} />
-          : <ChevronDown size={15} color="white" style={{ animation: "bounce 1.8s ease-in-out infinite" }} />
+          ? <ChevronUp size={15} color="white" style={{ animation: "bounce-up 1.8s cubic-bezier(0.22,1,0.36,1) infinite" }} />
+          : <ChevronDown size={15} color="white" style={{ animation: "bounce 1.8s cubic-bezier(0.22,1,0.36,1) infinite" }} />
         }
       </button>
     </div>
