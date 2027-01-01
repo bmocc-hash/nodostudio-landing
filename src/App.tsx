@@ -1,3 +1,4 @@
+import { Carousel, Marketing, Stock, Finanzas, Bot } from './Dashboards'
 import { useRef, useEffect, useState } from 'react'
 import { ArrowRight, Menu, X, Database, BarChart2, Brain, Zap, ChevronDown, ChevronUp, Mail, Globe, CheckCircle } from 'lucide-react'
 import './index.css'
@@ -134,10 +135,23 @@ function NetworkBackground() {
     let w = 0, h = 0, frame = 0, last = 0
     let nodes: { x: number; y: number; vx: number; vy: number; r: number }[] = []
 
+    // posición del cursor dentro del canvas y fuerza del resaltado (0 a 1)
+    const mouse = { x: 0, y: 0, on: false, k: 0 }
+    const R = 190
+    const near = (x: number, y: number) => mouse.k * Math.max(0, 1 - Math.hypot(x - mouse.x, y - mouse.y) / R)
+
     const draw = (time: number) => {
       const dt = last ? Math.min((time - last) / 1000, 0.05) : 0
       last = time
       ctx.clearRect(0, 0, w, h)
+      mouse.k += ((mouse.on ? 1 : 0) - mouse.k) * Math.min(1, dt * 6)
+      if (mouse.k > 0.01) {
+        const glow = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, R)
+        glow.addColorStop(0, `rgba(0,200,200,${0.09 * mouse.k})`)
+        glow.addColorStop(1, 'rgba(0,200,200,0)')
+        ctx.fillStyle = glow
+        ctx.fillRect(mouse.x - R, mouse.y - R, R * 2, R * 2)
+      }
       for (const n of nodes) {
         n.x += n.vx * dt; n.y += n.vy * dt
         if (n.x < 0 || n.x > w) { n.vx *= -1; n.x = Math.max(0, Math.min(w, n.x)) }
@@ -148,12 +162,22 @@ function NetworkBackground() {
           const a = nodes[i], b = nodes[j]
           const d = Math.hypot(a.x - b.x, a.y - b.y)
           if (d > 150) continue
-          ctx.strokeStyle = `rgba(0,160,160,${0.45 * (1 - d / 150)})`
+          const boost = near((a.x + b.x) / 2, (a.y + b.y) / 2)
+          ctx.strokeStyle = `rgba(0,${160 + Math.round(80 * boost)},${160 + Math.round(80 * boost)},${(0.45 + 0.25 * boost) * (1 - d / 150)})`
+          ctx.lineWidth = 1
           ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke()
         }
       }
-      ctx.fillStyle = 'rgba(0,200,200,0.75)'
-      for (const n of nodes) { ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2); ctx.fill() }
+      for (const n of nodes) {
+        const boost = near(n.x, n.y)
+        if (boost > 0) {
+          ctx.strokeStyle = `rgba(0,230,230,${0.25 * boost})`
+          ctx.lineWidth = 1
+          ctx.beginPath(); ctx.moveTo(mouse.x, mouse.y); ctx.lineTo(n.x, n.y); ctx.stroke()
+        }
+        ctx.fillStyle = `rgba(${Math.round(80 * boost)},${200 + Math.round(55 * boost)},${200 + Math.round(55 * boost)},${0.75 + 0.25 * boost})`
+        ctx.beginPath(); ctx.arc(n.x, n.y, n.r * (1 + 0.4 * boost), 0, Math.PI * 2); ctx.fill()
+      }
       if (!still) frame = requestAnimationFrame(draw)
     }
 
@@ -174,9 +198,24 @@ function NetworkBackground() {
 
     // en celular el alto cambia al deslizar: solo se rearma si cambia el ancho
     const onResize = () => { if (canvas.clientWidth !== w) resize() }
+    // solo con mouse; en pantallas táctiles el fondo queda igual
+    const onMove = (e: PointerEvent) => {
+      if (still || e.pointerType !== 'mouse') return
+      const box = canvas.getBoundingClientRect()
+      mouse.x = e.clientX - box.left; mouse.y = e.clientY - box.top
+      mouse.on = mouse.y >= 0 && mouse.y <= h
+    }
+    const onLeave = () => { mouse.on = false }
     resize()
     window.addEventListener('resize', onResize)
-    return () => { cancelAnimationFrame(frame); window.removeEventListener('resize', onResize) }
+    window.addEventListener('pointermove', onMove)
+    document.documentElement.addEventListener('pointerleave', onLeave)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('resize', onResize)
+      window.removeEventListener('pointermove', onMove)
+      document.documentElement.removeEventListener('pointerleave', onLeave)
+    }
   }, [])
   return <canvas ref={ref} aria-hidden="true" style={{ position: 'absolute', inset: 0, zIndex: 3, width: '100%', height: '100%', pointerEvents: 'none' }} />
 }
@@ -469,7 +508,7 @@ export default function App() {
       <section id="ejemplo" className="full-section" style={{ background: '#021628', padding: '80px clamp(16px,6vw,80px)' }}>
         <div style={{ maxWidth: 760, margin: '0 auto', width: '100%' }}>
           <h2 style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 800, fontSize: 'clamp(1.6rem,3vw,2.4rem)', color: 'white', lineHeight: 1.1, letterSpacing: '-0.02em', marginBottom: 24 }}>Así se podrían ver tus datos<span style={{ color: '#00a0a0' }}>.</span></h2>
-          <Example />
+          <Carousel slides={[['Ventas', <Example />], ['Marketing', <Marketing />], ['Stock', <Stock />], ['Finanzas', <Finanzas />], ['Bot', <Bot />]]} />
         </div>
       </section>
 
