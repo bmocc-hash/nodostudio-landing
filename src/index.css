@@ -414,7 +414,21 @@ input::placeholder, textarea::placeholder { color: rgba(255,255,255,0.55); }
 .carousel-controls { margin-top: 14px; }
 .carousel-tabs button, .carousel-controls button { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.18); background: none; color: rgba(255,255,255,0.75); font: 600 13px Inter, sans-serif; cursor: pointer; }
 .carousel-tabs button[aria-pressed="true"] { background: #008080; border-color: #008080; color: #fff; }
-.carousel-track { display: flex; align-items: stretch; transition: transform 0.6s ease; }
-@media (prefers-reduced-motion: reduce) { .carousel-track { transition: none; } }
+.coverflow { display: grid; justify-items: center; width: min(1100px, 100vw - 24px); margin-left: 50%; transform: translateX(-50%); overflow: hidden; touch-action: pan-y; }
+.coverflow-slide { grid-area: 1 / 1; display: flex; flex-direction: column; width: 82%; transition: transform 0.6s ease, opacity 0.6s ease; user-select: none; }
+.coverflow-inner { flex: 1; }
+.coverflow-slide[data-pos="0"] { z-index: 3; }
+.coverflow-slide[data-pos="-1"] { transform: translateX(-34%) scale(0.74); opacity: 0.45; z-index: 2; cursor: pointer; }
+.coverflow-slide[data-pos="1"] { transform: translateX(34%) scale(0.74); opacity: 0.45; z-index: 2; cursor: pointer; }
+.coverflow-slide[data-pos="-2"] { transform: translateX(-60%) scale(0.55); opacity: 0; pointer-events: none; }
+.coverflow-slide[data-pos="2"] { transform: translateX(60%) scale(0.55); opacity: 0; pointer-events: none; }
+@media (min-width: 700px) {
+  .coverflow-slide { width: 540px; }
+  .coverflow-inner { zoom: 0.88; }
+  .coverflow-slide[data-pos="-1"] { transform: translateX(-62%) scale(0.74); }
+  .coverflow-slide[data-pos="1"] { transform: translateX(62%) scale(0.74); }
+  .coverflow-slide[data-pos="-2"] { transform: translateX(-100%) scale(0.55); }
+  .coverflow-slide[data-pos="2"] { transform: translateX(100%) scale(0.55); }
+}
+@media (prefers-reduced-motion: reduce) { .coverflow-slide { transition: none; } }
 @media (max-width: 480px) { .carousel-tabs { gap: 4px; flex-wrap: nowrap; } .carousel-tabs button { padding: 0 8px; font-size: 11px; } }
-@media (min-width: 700px) { .carousel-frame { max-width: 620px; margin: 0 auto; zoom: 0.88; } }

@@ -19,11 +19,11 @@ export function Marketing() {
   const nets: [string, number][] = [['Instagram', 45], ['Google', 35], ['Facebook', 20]]
   return (
     <div style={wrap}>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 8 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,minmax(0,1fr))', gap: 8 }}>
         {kpis.map(([v, l, d]) => (
-          <div key={l} style={card}>
+          <div key={l} style={{ ...card, padding: 8 }}>
             <div style={small}>{l}</div>
-            <div style={{ fontSize: 17, fontWeight: 700, whiteSpace: 'nowrap' }}>{v}</div>
+            <div style={{ fontSize: 'clamp(13px,3.8vw,17px)', fontWeight: 700, whiteSpace: 'nowrap' }}>{v}</div>
             <div style={{ fontSize: 10, color: '#006d6d', fontWeight: 600 }}>{d}</div>
           </div>
         ))}
@@ -208,18 +208,24 @@ export function Carousel({ slides }: { slides: [string, ReactNode][] }) {
           <button key={name} type="button" aria-pressed={i === index} onClick={() => go(i)}>{name}</button>
         ))}
       </div>
-      <div className="carousel-frame" style={{ overflow: 'hidden', borderRadius: 12, touchAction: 'pan-y' }}
+      <div className="coverflow"
         onPointerDown={e => { startX.current = e.clientX }}
         onPointerUp={e => {
           const dx = startX.current === null ? 0 : e.clientX - startX.current
           if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1))
           startX.current = null
         }}>
-        <div className="carousel-track" style={{ transform: `translateX(-${index * 100}%)` }}>
-          {slides.map(([name, slide], i) => (
-            <div key={name} aria-hidden={i !== index} style={{ flex: '0 0 100%', minWidth: 0 }}>{slide}</div>
-          ))}
-        </div>
+        {slides.map(([name, slide], i) => {
+          // posición respecto del centro: -2 a 2, dando la vuelta
+          const n = slides.length
+          const pos = ((i - index + n + Math.floor(n / 2)) % n) - Math.floor(n / 2)
+          return (
+            <div key={name} className="coverflow-slide" data-pos={Math.max(-2, Math.min(2, pos))} aria-hidden={pos !== 0}
+              onClick={() => { if (Math.abs(pos) === 1) go(i) }}>
+              <div className="coverflow-inner">{slide}</div>
+            </div>
+          )
+        })}
       </div>
       <div className="carousel-controls">
         <button type="button" aria-label="Dashboard anterior" onClick={() => go(index - 1)}><ChevronLeft size={18} /></button>
