@@ -301,7 +301,7 @@ export default function App() {
   const [atBottom, setAtBottom] = useState(false)
 
   // Secciones en orden para scroll progresivo
-  const SECTION_ORDER = ['hero', 'ejemplo', 'que-hacemos', 'como-lo-hacemos', 'herramientas', 'contacto']
+  const SECTION_ORDER = ['hero', 'que-hacemos', 'ejemplo', 'como-lo-hacemos', 'herramientas', 'contacto']
 
   const handleScrollBtn = () => {
     if (atBottom) {
@@ -504,14 +504,6 @@ export default function App() {
         </div>
       </section>
 
-      {/* EJEMPLO DE TABLERO */}
-      <section id="ejemplo" className="full-section" style={{ background: '#021628', padding: '80px clamp(16px,6vw,80px)' }}>
-        <div style={{ maxWidth: 760, margin: '0 auto', width: '100%' }}>
-          <h2 style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 800, fontSize: 'clamp(1.6rem,3vw,2.4rem)', color: 'white', lineHeight: 1.1, letterSpacing: '-0.02em', marginBottom: 24 }}>Así se podrían ver tus datos<span style={{ color: '#00a0a0' }}>.</span></h2>
-          <Carousel slides={[['Ventas', <Example />], ['Marketing', <Marketing />], ['Stock', <Stock />], ['Finanzas', <Finanzas />], ['Bot', <Bot />]]} />
-        </div>
-      </section>
-
       {/* ════════════════════════════════════════════
           QUÉ HACEMOS
       ════════════════════════════════════════════ */}
@@ -552,6 +544,14 @@ export default function App() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* EJEMPLO DE TABLERO */}
+      <section id="ejemplo" className="full-section" style={{ background: '#021628', padding: '80px clamp(16px,6vw,80px)' }}>
+        <div style={{ maxWidth: 760, margin: '0 auto', width: '100%' }}>
+          <h2 style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 800, fontSize: 'clamp(1.6rem,3vw,2.4rem)', color: 'white', lineHeight: 1.1, letterSpacing: '-0.02em', marginBottom: 24 }}>Así se podrían ver tus datos<span style={{ color: '#00a0a0' }}>.</span></h2>
+          <Carousel slides={[['Ventas', <Example />], ['Marketing', <Marketing />], ['Stock', <Stock />], ['Finanzas', <Finanzas />], ['Bot', <Bot />]]} />
         </div>
       </section>
 
