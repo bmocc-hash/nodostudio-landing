@@ -99,11 +99,11 @@ function Timeline() {
     }
     let timer: number | undefined
     const observer = new IntersectionObserver(([entry]) => {
-      window.clearInterval(timer)
       if (!entry.isIntersecting) return
+      observer.disconnect()
       setTick(0)
-      // dos tiempos extra al final para que se vea el recorrido completo antes de reiniciar
-      timer = window.setInterval(() => setTick(t => (t + 1) % (STEPS.length + 2)), 1400)
+      // el recorrido se muestra una sola vez y queda completo
+      timer = window.setInterval(() => setTick(t => { if (t >= STEPS.length - 1) { window.clearInterval(timer); return t } return t + 1 }), 600)
     }, { threshold: 0.2 })
     if (ref.current) observer.observe(ref.current)
     return () => { observer.disconnect(); window.clearInterval(timer) }
@@ -370,7 +370,7 @@ export default function App() {
   const handleNav = (id: string) => {
     setMenuOpen(false)
     document.body.style.overflow = ''
-    setTimeout(() => scrollTo(id), menuOpen ? 350 : 0)
+    setTimeout(() => scrollTo(id), menuOpen ? 300 : 0)
   }
 
   return (
@@ -460,7 +460,7 @@ export default function App() {
           height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center',
           padding: 'clamp(100px,12vh,140px) clamp(24px,6vw,96px) 80px',
         }}>
-          <div style={{ maxWidth: 760 }}>
+          <div className="hero-in" style={{ maxWidth: 760 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 20, marginTop: 0 }}>
               <div style={{ width: 32, height: 1, background: '#00a0a0', opacity: 0.6 }} />
               <span style={{ fontFamily: 'Plus Jakarta Sans,sans-serif', fontWeight: 700, fontSize: 11, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#00a0a0' }}>
@@ -618,7 +618,7 @@ export default function App() {
           </div>
 
           {sent ? (
-            <div style={{ textAlign: 'center', padding: '48px 32px', background: 'rgba(0,160,160,0.08)', border: '1px solid rgba(0,160,160,0.25)', borderRadius: 12 }}>
+            <div className="sent-in" style={{ textAlign: 'center', padding: '48px 32px', background: 'rgba(0,160,160,0.08)', border: '1px solid rgba(0,160,160,0.25)', borderRadius: 12 }}>
               <CheckCircle size={48} color="#00a0a0" style={{ marginBottom: 16 }} />
               <h3 style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 700, fontSize: 20, color: 'white', marginBottom: 8 }}>¡Mensaje enviado!</h3>
               <p style={{ fontFamily: 'Lato,sans-serif', fontSize: 15, color: 'rgba(255,255,255,0.5)' }}>Te contactamos en menos de 24 horas.</p>
@@ -739,8 +739,8 @@ export default function App() {
           {atBottom ? "INICIO" : "SCROLL"}
         </span>
         {atBottom
-          ? <ChevronUp size={15} color="white" style={{ animation: "bounce-up 1.8s cubic-bezier(0.22,1,0.36,1) infinite" }} />
-          : <ChevronDown size={15} color="white" style={{ animation: "bounce 1.8s cubic-bezier(0.22,1,0.36,1) infinite" }} />
+          ? <ChevronUp size={15} color="white" style={{ animation: "bounce-up 1.8s cubic-bezier(0.22,1,0.36,1) 3" }} />
+          : <ChevronDown size={15} color="white" style={{ animation: "bounce 1.8s cubic-bezier(0.22,1,0.36,1) 3" }} />
         }
       </button>
     </div>
