@@ -409,10 +409,9 @@ input::placeholder, textarea::placeholder { color: rgba(255,255,255,0.55); }
 #ejemplo, #herramientas, #contacto { padding-top: 96px !important; padding-bottom: 72px !important; }
 .tap { min-height: 44px; display: inline-flex !important; align-items: center; }
 
-.carousel-tabs, .carousel-controls { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+.carousel-tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
 .carousel-tabs { margin-bottom: 14px; }
-.carousel-controls { margin-top: 14px; }
-.carousel-tabs button, .carousel-controls button { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.18); background: none; color: rgba(255,255,255,0.75); font: 600 13px Inter, sans-serif; cursor: pointer; }
+.carousel-tabs button { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.18); background: none; color: rgba(255,255,255,0.75); font: 600 13px Inter, sans-serif; cursor: pointer; }
 .carousel-tabs button[aria-pressed="true"] { background: #008080; border-color: #008080; color: #fff; }
 .coverflow { display: grid; justify-items: center; width: min(1100px, 100vw - 24px); margin-left: 50%; transform: translateX(-50%); overflow: hidden; touch-action: pan-y; }
 .coverflow-slide { grid-area: 1 / 1; display: flex; flex-direction: column; width: 82%; transition: transform 0.6s ease, opacity 0.6s ease; user-select: none; }

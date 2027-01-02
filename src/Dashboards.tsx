@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
 
 const NAVY = '#003366', TEAL = '#008080', LIGHT = '#8fcaca'
 const card = { background: '#fff', borderRadius: 8, padding: 12 }
@@ -189,6 +188,16 @@ export function Bot() {
 export function Carousel({ slides }: { slides: [string, ReactNode][] }) {
   const [index, setIndex] = useState(0)
   const [playing, setPlaying] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const pointer = useRef('mouse')
+  const lastHover = useRef(0)
+  // con el dedo no hay "pasar por encima": al elegir uno, deja de rotar solo
+  const stopOnTouch = () => { if (pointer.current === 'touch') setPlaying(false) }
+  // solo con movimiento real y con una pausa entre saltos, para que no gire sin parar bajo el cursor quieto
+  const hoverTo = (i: number) => {
+    if (Date.now() - lastHover.current < 900) return
+    lastHover.current = Date.now()
+    go(i)
+  }
   const [held, setHeld] = useState(false)
   const startX = useRef<number | null>(null)
   const go = (i: number) => setIndex((i + slides.length) % slides.length)
@@ -202,17 +211,18 @@ export function Carousel({ slides }: { slides: [string, ReactNode][] }) {
   return (
     <div aria-roledescription="carrusel" aria-label="Ejemplos de dashboards"
       onPointerEnter={e => { if (e.pointerType === 'mouse') setHeld(true) }}
-      onPointerLeave={() => setHeld(false)}>
+      onPointerLeave={() => setHeld(false)}
+      onPointerDown={e => { pointer.current = e.pointerType }}>
       <div className="carousel-tabs">
         {slides.map(([name], i) => (
-          <button key={name} type="button" aria-pressed={i === index} onClick={() => go(i)}>{name}</button>
+          <button key={name} type="button" aria-pressed={i === index} onClick={() => { go(i); stopOnTouch() }}>{name}</button>
         ))}
       </div>
       <div className="coverflow"
         onPointerDown={e => { startX.current = e.clientX }}
         onPointerUp={e => {
           const dx = startX.current === null ? 0 : e.clientX - startX.current
-          if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1))
+          if (Math.abs(dx) > 40) { go(index + (dx < 0 ? 1 : -1)); stopOnTouch() }
           startX.current = null
         }}>
         {slides.map(([name, slide], i) => {
@@ -221,16 +231,12 @@ export function Carousel({ slides }: { slides: [string, ReactNode][] }) {
           const pos = ((i - index + n + Math.floor(n / 2)) % n) - Math.floor(n / 2)
           return (
             <div key={name} className="coverflow-slide" data-pos={Math.max(-2, Math.min(2, pos))} aria-hidden={pos !== 0}
-              onClick={() => { if (Math.abs(pos) === 1) go(i) }}>
+              onClick={() => { if (Math.abs(pos) === 1) { go(i); stopOnTouch() } }}
+              onPointerMove={e => { if (Math.abs(pos) === 1 && e.pointerType === 'mouse') hoverTo(i) }}>
               <div className="coverflow-inner">{slide}</div>
             </div>
           )
         })}
-      </div>
-      <div className="carousel-controls">
-        <button type="button" aria-label="Dashboard anterior" onClick={() => go(index - 1)}><ChevronLeft size={18} /></button>
-        <button type="button" aria-label={playing ? 'Pausar' : 'Reproducir'} onClick={() => setPlaying(p => !p)}>{playing ? <Pause size={16} /> : <Play size={16} />}</button>
-        <button type="button" aria-label="Dashboard siguiente" onClick={() => go(index + 1)}><ChevronRight size={18} /></button>
       </div>
     </div>
   )
